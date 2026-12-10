@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Update the archive · Dining Rewind</title>
 <link rel="icon" type="image/svg+xml" href="./mark.svg">
+<link rel="preload" href="./fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./update.js"></script>
 </head>
 <body>
-<header class="mast"><div class="wrap nav"><a class="brand" href="./"><img src="./mark.svg" alt="" width="36" height="36"> Dining Rewind</a><a class="source" href="./">Back to menus</a></div></header>
-<main class="wrap updater">
-<section class="menu">
-<p class="eyebrow">KEEP THE ARCHIVE CURRENT</p><h1>Update the archive</h1>
+<header class="top"><div class="topbar"><a class="brand" href="./"><img src="./mark.svg" alt="" width="28" height="28"><span>Dining Rewind</span></a><nav aria-label="Site"><a href="./">Back to menus</a></nav></div></header>
+<main class="updater">
+<section class="card">
+<h1>Update the archive</h1>
 <p>Anyone can read the archive. Publishing changes requires write access to the GitHub repository.</p>
 <h2>Add the next week</h2>
 <ol>
@@ -22,8 +23,8 @@
 </ol>
 <p class="hint">The feed rolls over. Save each week while it is available. A preview run checks the data without saving it.</p>
 </section>
-<section class="menu">
-<p class="eyebrow">OPTIONAL / ADD SERVING SIZES AND MACROS</p><h2>Add nutrition labels</h2>
+<section class="card">
+<h2>Add nutrition labels</h2>
 <p>Check the dish and date in <a href="https://netnutrition.cbord.com/nn-prod/WLU" target="_blank" rel="noopener">NetNutrition ↗</a>. If the date is new, publish its menu first.</p>
 <form id="label-form">
 <div class="form-grid"><label>Saved date<select id="label-date" required></select></label><label>Menu<select id="label-menu" required></select></label></div>
