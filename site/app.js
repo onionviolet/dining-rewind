@@ -85,6 +85,7 @@ function renderLog() {
     metric.append(element('dt', names[k]), element('dd', entries.length && !known ? '—' : format.format(sum) + (k === 'kcal' ? '' : ' g') + (known && missing ? '+' : '')));
     return metric;
   }));
+  $('plate-link').textContent = entries.length ? 'My plate (' + entries.length + ') ↓' : 'My plate ↓';
   const unknown = entries.filter(e => keys.some(k => e[k] == null)).length;
   $('total-note').textContent = unknown ? unknown + (unknown === 1 ? ' entry has' : ' entries have') + ' missing values. Totals show known amounts only.' : '';
   out.replaceChildren();
