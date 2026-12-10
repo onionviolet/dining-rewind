@@ -150,3 +150,4 @@ tr.station,tr.station th{display:block}tr.station th{padding:7px 12px}
 .updater textarea{display:block;width:100%;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--tint);color:var(--ink);font:inherit;font-size:.875rem}
 td.nolabel{text-align:right;font-size:.8125rem;color:var(--muted);padding-right:12px}
 @media(max-width:640px){td.nolabel{grid-column:2/6;grid-row:2;text-align:left;padding:0}.brand{white-space:nowrap;font-size:1rem}.top nav a{padding:0 6px;font-size:.85rem}.brand img{width:24px;height:24px}}
+.skip{grid-column:1/-1;margin:0;min-height:36px;display:flex;align-items:center;justify-content:center;padding:4px 8px;border:1px solid var(--line);border-radius:4px;font-size:.8125rem;font-weight:600;color:var(--muted);text-align:center;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(217,128,26,.38) 5px 6px),var(--ground)}

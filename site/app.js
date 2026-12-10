@@ -73,20 +73,31 @@ function renderCalendar() {
     (gapDays ? ' None saved in the ' + plural(gapDays, 'day') + ' since.' : '') + ' Nothing exists before ' + fmt(first, {month:'short', day:'numeric'}) + '.';
   const max = Math.max(...days.map(d => itemCount(archive.days[d])), 1);
   let lastMonth = '';
-  for (let d = start; d <= shift(end, 6 - mondayOffset(end)); d = shift(d, 1)) {
-    const day = archive.days[d], logged = Array.isArray(logs[d]) && logs[d].length > 0;
-    const month = fmt(d, {month:'short'}), inRange = d >= first && d <= end || d === selected;
-    const cell = element('button', undefined, 'cell' + (day ? ' has' : ' gap') + (d === selected ? ' on' : '') + (d === today ? ' now' : '') + (inRange ? '' : ' out'));
-    cell.type = 'button'; cell.dataset.date = d;
-    const label = fmt(d, {weekday:'long', month:'long', day:'numeric'}) + (day ? ': archived, ' + plural(itemCount(day), 'item') : d < first ? ': before the archive begins' : d > today ? ': in the future, no menu saved' : ': no snapshot') + (logged ? ', has a log' : '') + (d === today ? ', today' : '');
-    cell.setAttribute('aria-label', label);
-    if (d === selected) cell.setAttribute('aria-current', 'date');
-    cell.append(element('i', month !== lastMonth || d.endsWith('-01') ? month : '', 'mo'), element('b', String(Number(d.slice(8))), 'dn'));
-    lastMonth = month;
-    if (day) { const bar = element('span', undefined, 'bar'); bar.style.setProperty('--w', Math.max(8, Math.round(100 * itemCount(day) / max)) + '%'); cell.append(bar); }
-    if (logged) cell.append(element('span', undefined, 'mk'));
-    cell.addEventListener('click', () => setDate(d, true, true));
-    cal.append(cell);
+  const lastCell = shift(end, 6 - mondayOffset(end)), plain = d => !archive.days[d] && !(Array.isArray(logs[d]) && logs[d].length) && d !== selected && d !== today;
+  const weeks = [];
+  for (let w = start; w <= lastCell; w = shift(w, 7)) weeks.push(Array.from({length:7}, (_, i) => shift(w, i)));
+  for (let i = 0; i < weeks.length;) {
+    const run = [];
+    while (i + run.length < weeks.length && weeks[i + run.length][0] >= first && weeks[i + run.length].every(plain) && weeks[i + run.length][6] <= end) run.push(weeks[i + run.length]);
+    if (run.length) {
+      const row = element('p', 'No snapshots ' + fmt(run[0][0], {month:'short', day:'numeric'}) + ' to ' + fmt(run[run.length - 1][6], {month:'short', day:'numeric'}), 'skip');
+      cal.append(row); i += run.length; continue;
+    }
+    for (const d of weeks[i++]) {
+      const day = archive.days[d], logged = Array.isArray(logs[d]) && logs[d].length > 0;
+      const month = fmt(d, {month:'short'}), inRange = d >= first && d <= end || d === selected;
+      const cell = element('button', undefined, 'cell' + (day ? ' has' : ' gap') + (d === selected ? ' on' : '') + (d === today ? ' now' : '') + (inRange ? '' : ' out'));
+      cell.type = 'button'; cell.dataset.date = d;
+      const label = fmt(d, {weekday:'long', month:'long', day:'numeric'}) + (day ? ': archived, ' + plural(itemCount(day), 'item') : d < first ? ': before the archive begins' : d > today ? ': in the future, no menu saved' : ': no snapshot') + (logged ? ', has a log' : '') + (d === today ? ', today' : '');
+      cell.setAttribute('aria-label', label);
+      if (d === selected) cell.setAttribute('aria-current', 'date');
+      cell.append(element('i', month !== lastMonth || d.endsWith('-01') ? month : '', 'mo'), element('b', String(Number(d.slice(8))), 'dn'));
+      lastMonth = month;
+      if (day) { const bar = element('span', undefined, 'bar'); bar.style.setProperty('--w', Math.max(8, Math.round(100 * itemCount(day) / max)) + '%'); cell.append(bar); }
+      if (logged) cell.append(element('span', undefined, 'mk'));
+      cell.addEventListener('click', () => setDate(d, true, true));
+      cal.append(cell);
+    }
   }
 }
 
